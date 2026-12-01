@@ -202,6 +202,75 @@ footer .brand img{width:34px;height:34px}
 .fab svg{width:32px;height:32px;color:#fff}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 
+/* ===== MOBILE FIRST ===== */
+.menu-btn{display:none;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;align-items:center;justify-content:center;cursor:pointer}
+header.solid .menu-btn{color:var(--ink);border-color:var(--line);background:#fff}
+.menu-btn svg{width:22px;height:22px}
+.drawer{position:fixed;inset:0;z-index:80;background:rgba(11,18,32,.98);color:#fff;display:flex;flex-direction:column;padding:1.2rem 6% 2rem;transform:translateY(-100%);transition:transform .35s ease;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;height:56px}
+.drawer nav{display:grid;gap:.2rem;margin-top:1.5rem}
+.drawer nav a{font-family:Sora;font-size:1.6rem;font-weight:700;padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.drawer .btns{margin-top:auto;display:grid;gap:.8rem}
+.drawer .btns .btn{justify-content:center;padding:1.1rem}
+.mbar{display:none}
+@media(max-width:860px){
+  .nav{height:68px}
+  .nav>.btn{display:none}
+  .menu-btn{display:inline-flex}
+  .brand img{width:38px;height:38px}
+  .brand{font-size:1.1rem}
+  /* barra inferior fija */
+  .mbar{display:grid;grid-template-columns:1fr 1.6fr;gap:.6rem;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:.7rem 4% calc(.7rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(12px);box-shadow:0 -8px 30px -12px rgba(11,18,32,.25)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:.5rem;height:54px;border-radius:16px;font-weight:700;font-size:1rem}
+  .mbar .call{background:var(--ink);color:#fff}
+  .mbar .wa{background:#25D366;color:#fff}
+  .mbar svg{width:22px;height:22px}
+  .fab{display:none}
+  body{padding-bottom:84px}
+  /* hero */
+  .hero{min-height:auto;align-items:flex-end}
+  .hero .wrap{padding:120px 0 3rem}
+  .hero::after{background:linear-gradient(180deg,rgba(11,18,32,.55) 0%,rgba(11,18,32,.85) 45%,rgba(11,18,32,.98) 100%)}
+  .hero-bg{background-position:65% center}
+  .hero h1{font-size:2.55rem;max-width:none}
+  .hero p.lead{font-size:1.05rem}
+  .hero .cta{flex-direction:column}
+  .hero .cta .btn{justify-content:center;padding:1.05rem;font-size:1.05rem}
+  .chips{margin-top:1.8rem}
+  .strip .wrap{gap:1rem .8rem;padding:1.3rem 0}
+  .strip div{font-size:.88rem}
+  section{padding:3.8rem 0}
+  .head{margin-bottom:2rem}
+  /* servicios: carrusel deslizable */
+  .services{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;margin-inline:-4vw;padding:0 4vw 1rem;scrollbar-width:none}
+  .services::-webkit-scrollbar{display:none}
+  .svc{flex:0 0 84%;scroll-snap-align:center}
+  .svc:hover{transform:none}
+  .svc .img{aspect-ratio:16/10}
+  .swipe{display:flex!important}
+  .devices{grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:2rem}
+  .dev{padding:1.1rem .5rem;font-size:.85rem}
+  /* formulario */
+  form.card{padding:1.5rem;border-radius:22px}
+  .row{grid-template-columns:1fr;gap:0}
+  .field input,.field textarea,.field select{font-size:16px;padding:.95rem 1rem}
+  .seg label{padding:.9rem .3rem}
+  form .btn{padding:1.1rem}
+  .quote{gap:2rem}
+  .why{gap:2rem}
+  .why .photo{aspect-ratio:4/3}
+  .feats{grid-template-columns:1fr 1fr;gap:1.2rem}
+  .region .wrap{padding:5rem 0 3rem}
+  .map,.map iframe{min-height:280px}
+  .ccard .btn{flex:1;justify-content:center}
+  footer .wrap{flex-direction:column;text-align:center}
+  details{padding:1.1rem 1.1rem}
+  summary{font-size:1rem}
+}
+.swipe{display:none;align-items:center;gap:.4rem;justify-content:center;color:var(--muted);font-size:.85rem;margin-top:.4rem}
+@media(max-width:380px){.hero h1{font-size:2.2rem}.feats{grid-template-columns:1fr}}
+
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-bg,.fab{animation:none}}
@@ -240,8 +309,32 @@ footer .brand img{width:34px;height:34px}
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <a class="btn btn-wa" href="https://wa.me/573116157225?text=Hola%20Compu%20Quind%C3%ADo%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a>
+    <button class="menu-btn" id="openMenu" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
   </div>
 </header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="top">
+    <a href="#" class="brand" style="color:#fff"><img src="assets/logo-mark.svg" alt="" style="width:38px;height:38px"><span>Compu <b>Quindío</b></span></a>
+    <button class="menu-btn" id="closeMenu" aria-label="Cerrar menú" style="display:inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav>
+    <a href="#servicios">Servicios</a>
+    <a href="#vende">Vende tu equipo</a>
+    <a href="#por-que">Por qué nosotros</a>
+    <a href="#faq">Preguntas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="btns">
+    <a class="btn btn-wa" href="https://wa.me/573116157225?text=Hola%20Compu%20Quind%C3%ADo" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Escribir por WhatsApp</a>
+    <a class="btn btn-ghost" href="tel:+573116157225"><svg><use href="#phone"/></svg>Llamar 311 615 7225</a>
+  </div>
+</div>
+
+<nav class="mbar" aria-label="Contacto rápido">
+  <a class="call" href="tel:+573116157225"><svg><use href="#phone"/></svg>Llamar</a>
+  <a class="wa" href="https://wa.me/573116157225?text=Hola%20Compu%20Quind%C3%ADo%2C%20necesito%20ayuda%20con%20mi%20equipo" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a>
+</nav>
 
 <main>
 <section class="hero" aria-label="Inicio">
@@ -310,6 +403,7 @@ footer .brand img{width:34px;height:34px}
         </div>
       </article>
     </div>
+    <p class="swipe">Desliza para ver más <svg width="16" height="16"><use href="#arrow"/></svg></p>
 
     <div class="devices">
       <div class="dev reveal"><svg><use href="#laptop"/></svg>Portátiles</div>
@@ -441,6 +535,11 @@ footer .brand img{width:34px;height:34px}
   const h=document.querySelector('header');
   const onScroll=()=>h.classList.toggle('solid',scrollY>40);
   addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const dr=document.getElementById('drawer'),ob=document.getElementById('openMenu');
+  const setMenu=o=>{dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o);ob.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+  ob.onclick=()=>setMenu(true);
+  document.getElementById('closeMenu').onclick=()=>setMenu(false);
+  dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
   document.getElementById('y').textContent=new Date().getFullYear();
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
